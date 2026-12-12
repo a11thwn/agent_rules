@@ -2,6 +2,25 @@
 本仓库用于维护个人 AI 规则与项目初始化脚本。
 OpenCode 优先，兼容 Antigravity 和 Cursor/VS Code。  
 
+## Codex 跨机器部署
+
+在 macOS 或 Linux 上使用 Git 和 Python 3.9+。新机器可直接克隆到公共规则目录。
+
+```bash
+git clone https://github.com/a11thwn/agent_rules.git ~/code/agent_rules
+cd ~/code/agent_rules
+python3 setup_codex.py
+python3 setup_codex.py --apply
+```
+
+已有仓库时在仓库内运行 `git pull --ff-only` 后重新预览。也可从其他目录的完整仓库运行脚本。
+
+- 全局模板来自 `codex/AGENTS.md`，写入 `$CODEX_HOME/AGENTS.md`，默认使用 `~/.codex`。重开 Codex 会话生效。
+- 公共工程规范、变更日志和调试文档位于 `~/code/agent_rules/`。项目保留专属规则。新建项目时先询问是否添加 AGENTS.md。
+- 已有不同文件时默认拒绝写入。需要保留机器专属规则时手动合并。确认可整份替换后才运行 `python3 setup_codex.py --apply --replace`，原文件备份到 Codex 主目录下的 `backups/rules-*/`。
+- 不部署账号、凭证、Cloudflare 会话、MCP 服务或个人记忆。Codebase Memory 未配置时按全局规则退回文本检索。
+- 以下旧入口用于其他工具的项目初始化，会生成项目规则副本。Codex 只需使用上面的入口。
+
 ## 最简用法
 把 `setup_agent_rules.sh` 复制到任意项目根目录并执行：  
 `bash setup_agent_rules.sh`  
