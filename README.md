@@ -4,6 +4,16 @@ OpenCode 优先，兼容 Antigravity 和 Cursor/VS Code。
 
 ## Codex 跨机器部署
 
+### 交给 AI Agent
+
+将下面这段话发给目标机器上的 Agent。若它无法直接读取仓库，复制[完整部署提示词](docs/Codex部署提示词.md)发给它。文档末尾附有新会话验收方法。
+
+```text
+请读取 https://github.com/a11thwn/agent_rules 的 main 分支下 docs/Codex部署提示词.md，按其中的部署提示词为当前用户安装或更新 Codex 全局规则并校验。保留本机专属规则，替换已有文件前先问我。不要初始化业务项目。
+```
+
+### 手动部署
+
 在 macOS 或 Linux 上使用 Git 和 Python 3.9+。新机器可直接克隆到公共规则目录。
 
 ```bash
@@ -48,7 +58,7 @@ python3 setup_codex.py --apply
 - 工作区模板：参考 `antigravity-workspace-template`
 - 新增目录：`.context/`、`.agent/workflows/`
 
-## 给 Agent 的一条可复制指令
+## 旧版项目初始化指令（不用于 Codex 全局部署）
 把下面整段发给 Agent，它会在当前目录执行安装：  
 ```
 请在当前目录执行：curl -fsSL https://raw.githubusercontent.com/a11thwn/agent_rules/main/init_agent_rules.sh | bash -s -- --verify
